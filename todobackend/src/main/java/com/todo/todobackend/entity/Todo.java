@@ -13,17 +13,30 @@ public class Todo {
     private Long id;
 
     private String title;
-
     private boolean completed;
+    private String priority;
+    private String dueDate;
+    private String category;
+
 
     public Todo() {
     }
 
-    public Todo(String title, boolean completed) {
+    public Todo(String title, boolean completed, String priority, String dueDate) {
         this.title = title;
         this.completed = completed;
+        this.priority = priority;
+        this.dueDate = dueDate;
+        this.category = category;
+
+    }
+    public String getCategory() {
+        return category;
     }
 
+    public void setCategory(String category) {
+        this.category = category;
+    }
     public Long getId() {
         return id;
     }
@@ -43,8 +56,22 @@ public class Todo {
     public boolean isCompleted() {
         return completed;
     }
+    public String getPriority() {
+        return priority;
+    }
 
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+    public String getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(String dueDate) {
+        this.dueDate = dueDate;
+    }
     public void setCompleted(boolean completed) {
         this.completed = completed;
     }
 }
+
