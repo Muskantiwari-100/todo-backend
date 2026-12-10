@@ -1,11 +1,14 @@
 package com.todo.todobackend.service;
 
-import com.todo.todobackend.entity.Todo;
-import com.todo.todobackend.repository.TodoRepository;
-import org.springframework.stereotype.Service;
 
+
+import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+import com.todo.todobackend.entity.Todo;
+import com.todo.todobackend.repository.TodoRepository;
 @Service
 public class TodoService {
 
@@ -27,18 +30,28 @@ public class TodoService {
         todoRepository.deleteById(id);
     }
 
-    public Todo updateTodo(Long id, Todo todo) {
-        System.out.println("Service called: " + id + " " + todo.isCompleted());
+public Todo updateTodo(Long id, Todo todo) {
 
-        Todo existingTodo = todoRepository.findById(id).orElseThrow();
+    Todo existingTodo = todoRepository.findById(id).orElseThrow();
 
-        existingTodo.setTitle(todo.getTitle());
-        existingTodo.setCompleted(todo.isCompleted());
+    existingTodo.setTitle(todo.getTitle());
 
-        System.out.println("Before save: " + existingTodo.isCompleted());
+    if (todo.isCompleted()) {
 
+        if (!existingTodo.isCompleted() || existingTodo.getCompletedAt() == null) {
+            existingTodo.setCompletedAt(LocalDate.now());
+        }
 
-        return todoRepository.save(existingTodo);
+        existingTodo.setCompleted(true);
+
+    } else {
+
+        existingTodo.setCompleted(false);
+        existingTodo.setCompletedAt(null);
 
     }
+
+    return todoRepository.save(existingTodo);
+}
+
 }

@@ -1,5 +1,7 @@
 package com.todo.todobackend.entity;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,10 +16,10 @@ public class Todo {
 
     private String title;
     private boolean completed;
+    private LocalDate completedAt;
     private String priority;
     private String dueDate;
     private String category;
-
 
     public Todo() {
     }
@@ -27,9 +29,8 @@ public class Todo {
         this.completed = completed;
         this.priority = priority;
         this.dueDate = dueDate;
-        this.category = category;
-
     }
+
     public String getCategory() {
         return category;
     }
@@ -37,6 +38,7 @@ public class Todo {
     public void setCategory(String category) {
         this.category = category;
     }
+
     public Long getId() {
         return id;
     }
@@ -56,6 +58,11 @@ public class Todo {
     public boolean isCompleted() {
         return completed;
     }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
+    }
+
     public String getPriority() {
         return priority;
     }
@@ -63,6 +70,7 @@ public class Todo {
     public void setPriority(String priority) {
         this.priority = priority;
     }
+
     public String getDueDate() {
         return dueDate;
     }
@@ -70,8 +78,12 @@ public class Todo {
     public void setDueDate(String dueDate) {
         this.dueDate = dueDate;
     }
-    public void setCompleted(boolean completed) {
-        this.completed = completed;
+
+    public LocalDate getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(LocalDate completedAt) {
+        this.completedAt = completedAt;
     }
 }
-
